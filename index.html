@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Новогодние приключения — развивающие игры для детей 6 лет: тени, наряди ёлку, задачки, скороговорка, ритм, подготовка к школе | Папильон Яша</title>
+<meta name="description" content="Онлайн-занятие «Новогодние приключения» — развивающие игры для детей 6 лет, подготовка к школе: найди игрушку по тени, наряди ёлку, подарки, больше-меньше, реши задачки, повтори ритм, дорисуй вторую половину, скороговорка. Играем с папильоном Яшей, Наташей и Баловашкой!">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#EAF6EE; }
+  .app { width:100%; max-width:960px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  .screen { display:none; width:100%; flex-direction:column; align-items:center; padding:10px 10px 16px; min-height:100vh; background:linear-gradient(180deg,#EAF6EE,#DFF0DF); }
+  .screen.on { display:flex; }
+  h1 { color:#2E7D32; font-size:clamp(24px,5.8vw,40px); text-align:center; margin:6px 0 2px; line-height:1.12; text-wrap:balance; }
+  h2 { color:#2E7D32; font-size:clamp(18px,4.5vw,27px); text-align:center; margin:0; line-height:1.12; }
+  p { color:#1A1A1A; font-size:clamp(20px,4.6vw,30px); text-align:center; }
+  .sub { color:#1A1A1A; font-size:clamp(18px,4.2vw,26px); text-align:center; text-wrap:balance; }
+  .feedback { color:#1A1A1A; font-size:clamp(20px,4.6vw,28px); font-weight:bold; text-align:center; min-height:1.2em; }
+  .green { color:#2E7D32; }
+  .vowel { color:#D32F2F; }
+  .cons { color:#0D3C8F; }
+  .btn { background:#fff; border:3px solid #2E7D32; color:#1A1A1A; font-weight:bold; font-size:clamp(17px,3.8vw,23px); border-radius:14px; padding:10px 20px; min-height:56px; cursor:pointer; touch-action:manipulation; }
+  .btn:active { transform:scale(.96); }
+  .btn.green { background:#2E7D32; color:#fff; }
+  .btn.big { min-height:62px; padding:12px 30px; font-size:clamp(20px,4.6vw,26px); }
+  .topbar { width:100%; max-width:760px; display:flex; justify-content:space-between; align-items:center; padding:2px 4px 4px; }
+  .topbar .num { color:#2E7D32; font-size:clamp(15px,3.6vw,20px); }
+  .herohead { display:flex; align-items:center; justify-content:center; gap:8px; margin:2px 0 4px; flex-wrap:nowrap; width:100%; max-width:760px; }
+  .herohead img { width:clamp(52px,12vw,74px); height:clamp(52px,12vw,74px); border-radius:50%; object-fit:cover; border:3px solid #C8E6C9; flex:0 0 auto; }
+  .reward { display:none; flex-direction:column; align-items:center; gap:8px; margin-top:6px; width:100%; }
+  .reward.show { display:flex; }
+  .reward img { height:min(38vh,300px); max-width:92vw; object-fit:contain; border-radius:16px; }
+  .reward .big { color:#2E7D32; font-size:clamp(28px,6.4vw,44px); font-weight:bold; }
+  .vbtns { display:flex; gap:10px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+  .vcenter { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; gap:2px; }
+  .tbody { width:100%; display:flex; flex-direction:column; align-items:center; }
+  .vbox { width:100%; max-width:min(720px,96vw); }
+  .vbox video { width:100%; max-height:34vh; object-fit:contain; display:block; background:transparent; }
+  .vbox.logo { max-width:min(34vh,60vw,300px); }
+  .vbox.logo video { max-height:36vh; }
+  #scr-video .vbox video { max-height:56vh; }
+  #scr-skor .vbox video { max-height:34vh; }
+  .biggreen { color:#2E7D32; font-size:clamp(34px,8.4vw,62px); font-weight:bold; text-align:center; margin:2px 0 0; }
+  .fadein { animation:fadin .45s ease; }
+  @keyframes fadin { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+  .pop { animation:popin .35s ease; }
+  @keyframes popin { 0%{transform:scale(.8)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+  .shake { animation:shake .4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+
+  .opts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:6px 0; }
+  .opt { background:#fff; border:3px solid #2E7D32; color:#1A1A1A; font-weight:bold; font-size:clamp(19px,4.6vw,27px); border-radius:12px; min-width:64px; min-height:56px; padding:6px 14px; cursor:pointer; touch-action:manipulation; }
+  .opt:active { transform:scale(.95); }
+  .opt.pick { background:#DFF0DF; }
+  .zitems { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 5px; max-width:min(720px,96vw); margin-top:4px; }
+  .zitem { height:clamp(26px,8.0vw,40px); width:auto; opacity:0; transform:scale(.6); transition:opacity .25s ease, transform .25s ease; }
+  .zitem.show { opacity:1; transform:scale(1); }
+  .zitem.pale { opacity:.22; }
+  .zans { display:none; color:#2E7D32; font-size:clamp(20px,4.6vw,28px); font-weight:bold; text-align:center; margin:6px 0 0; line-height:1.25; }
+  .zans.show { display:block; }
+
+  .expr { font-size:clamp(28px,7vw,44px); font-weight:bold; color:#1A1A1A; margin:6px 0 0; letter-spacing:.02em; text-align:center; }
+  .ztext { font-size:clamp(19px,4.4vw,26px); line-height:1.35; text-align:center; font-weight:bold; }
+  .smallblack { color:#1A1A1A; font-size:clamp(17px,3.9vw,23px); text-align:center; line-height:1.35; }
+
+  /* титул: снежинки */
+  #scr-title { position:relative; overflow:hidden; }
+  .snow { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:hidden; }
+  .snow span { position:absolute; top:-10%; color:#9EC5E8; line-height:1; animation:snowfall linear infinite; }
+  @keyframes snowfall { from{transform:translateY(-10vh) rotate(0)} to{transform:translateY(115vh) rotate(360deg)} }
+  #scr-title > *:not(.snow) { position:relative; z-index:1; }
+
+  /* картинки-варианты */
+  .picopts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:4px 0 0; width:100%; }
+  .picopt { width:clamp(92px,25vw,140px); display:flex; flex-direction:column; align-items:center; cursor:pointer; touch-action:manipulation; }
+  .picopt img { width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:14px; border:3px solid #C8E6C9; background:#fff; }
+  .picopt .cap { font-size:clamp(14px,4.0vw,19px); font-weight:bold; margin-top:2px; line-height:1.1; }
+  .picopt.ok img { border-color:#43A047; background:#E8F5E9; }
+  .picopt.used { opacity:.25; pointer-events:none; }
+
+  /* тени */
+  .ten-shadows { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:4px 0 0; }
+  .ten-sh { width:clamp(58px,16vw,96px); height:clamp(58px,16vw,96px); border-radius:16px; border:3px solid #C8E6C9; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation; transition:transform .12s; }
+  .ten-sh svg { width:86%; height:86%; display:block; }
+  .ten-sh.sel { border-color:#43A047; transform:scale(1.06); box-shadow:0 0 0 3px #C8E6C9; }
+  .ten-sh.done { border-color:#43A047; background:#E8F5E9; pointer-events:none; }
+  .ten-sh.done img { width:86%; height:86%; object-fit:contain; border-radius:10px; }
+
+  /* ёлка */
+  .tree-wrap { position:relative; width:min(72vw,286px); aspect-ratio:300/420; margin:2px auto 0; }
+  .tree-wrap svg.tree { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .orn { position:absolute; width:clamp(30px,9vw,50px); height:clamp(30px,9vw,50px); object-fit:cover; border-radius:50%; border:2px solid #fff; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,.28); transform:translate(-50%,-50%); pointer-events:none; animation:popin .35s ease; }
+  .orn.top { width:clamp(40px,11vw,62px); height:clamp(40px,11vw,62px); }
+  .tray { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:2px; width:100%; }
+  .tray-item { width:clamp(88px,25vw,120px); display:flex; flex-direction:column; align-items:center; cursor:pointer; touch-action:manipulation; }
+  .tray-item img { width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:12px; border:3px solid #C8E6C9; background:#fff; }
+  .tray-item .cap { font-size:clamp(15px,4.2vw,19px); font-weight:bold; line-height:1.05; }
+  .tray-item.wrong img { animation:shake .4s; }
+
+  /* подарки */
+  .gift-rec { display:flex; gap:8px; justify-content:center; align-items:center; margin:2px 0; }
+  .gift-rec img { width:clamp(80px,20vw,120px); height:clamp(80px,20vw,120px); object-fit:cover; border-radius:50%; border:3px solid #C8E6C9; background:#fff; }
+  .gift-bubble { display:flex; align-items:center; gap:8px; background:#FFF8E1; border:2px solid #FFE082; border-radius:14px; padding:6px 10px; max-width:min(92vw,620px); margin:2px auto 0; }
+  .gift-bubble img { width:clamp(40px,10vw,56px); border-radius:50%; }
+  .gift-bubble span { color:#1A1A1A; font-size:clamp(15px,3.9vw,21px); font-weight:bold; text-align:left; }
+
+  /* больше-меньше */
+  .more-groups { display:flex; gap:8px; justify-content:center; align-items:stretch; width:100%; max-width:min(760px,96vw); }
+  .more-group { flex:1; border:3px solid #C8E6C9; border-radius:16px; background:#fff; padding:6px 4px; display:flex; flex-wrap:wrap; gap:3px; justify-content:center; align-content:center; align-items:center; cursor:pointer; touch-action:manipulation; min-height:clamp(90px,20vh,170px); }
+  .more-group .it { width:clamp(28px,10vw,52px); height:clamp(28px,10vw,52px); object-fit:contain; }
+  .more-group.ok { border-color:#43A047; background:#E8F5E9; }
+
+  /* ритм */
+  .ritm-btns { display:flex; gap:14px; justify-content:center; margin-top:4px; }
+  .ritm-btn { width:clamp(90px,25vw,142px); display:flex; flex-direction:column; align-items:center; cursor:pointer; touch-action:manipulation; }
+  .ritm-btn img { width:100%; aspect-ratio:1/1; object-fit:contain; border-radius:16px; border:3px solid #C8E6C9; background:#fff; transition:transform .12s ease, box-shadow .12s ease; }
+  .ritm-btn .cap { font-size:clamp(15px,4.2vw,19px); font-weight:bold; margin-top:2px; white-space:nowrap; }
+  .ritm-btn.flash img { transform:scale(1.12); box-shadow:0 0 0 6px #FFE082; }
+  .ritm-hint { display:flex; gap:6px; justify-content:center; align-items:center; min-height:36px; margin-top:6px; }
+  .ritm-hint img { width:clamp(22px,6vw,34px); height:clamp(22px,6vw,34px); object-fit:contain; }
+
+  /* симметрия */
+  .sym-wrap { width:min(92vw,420px); margin:2px auto 0; }
+  #symCv { width:100%; height:auto; display:block; border-radius:16px; background:#fff; touch-action:none; }
+
+  /* конфетти */
+  .conf { position:fixed; top:-8vh; z-index:70; pointer-events:none; font-size:22px; animation:fall linear forwards; }
+  @keyframes fall { to{transform:translateY(118vh) rotate(540deg); opacity:.9} }
+
+  /* финал: звёздочка */
+  .zvezpics { display:flex; gap:8px; justify-content:center; align-items:flex-end; width:100%; max-width:min(720px,96vw); }
+  .zvezpics img { height:clamp(120px,30vh,260px); max-width:48%; object-fit:contain; border-radius:16px; }
+
+  /* грустный герой при ошибке */
+  .sadpop { position:fixed; right:8px; bottom:86px; width:min(26vw,120px); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; transform:translateY(8px); z-index:60; }
+  .sadpop.show { opacity:1; transform:translateY(0); }
+  .sadpop img { width:100%; border-radius:14px; border:3px solid #C8E6C9; background:#fff; }
+
+  @media (max-width:640px){
+    .screen { padding:8px 8px 12px; }
+    h1 { font-size:clamp(20px,5.6vw,28px); }
+    h2 { font-size:clamp(16px,4.4vw,22px); }
+    .btn { min-height:50px; padding:9px 16px; }
+    .btn.big { min-height:56px; padding:11px 24px; }
+    .herohead img { width:clamp(46px,11vw,58px); height:clamp(46px,11vw,58px); }
+    .reward img { height:min(32vh,260px); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="sadpop" id="sadPop"><img id="sadImg" src="images/pochti_yasha.jpg" alt=""></div>
+
+<!-- 1. ТИТУЛ -->
+<div class="screen on" id="scr-title">
+  <div class="snow" id="snowBox" aria-hidden="true"></div>
+  <div class="vbox logo">
+    <video id="logoV" muted loop playsinline preload="auto" poster="video/logo_poster.jpg" src="video/logo.mp4" style="background:url('video/logo_poster.jpg') center/contain no-repeat;"></video>
+  </div>
+  <h1>Новогодние приключения</h1>
+  <p class="sub green" style="font-weight:bold;">Развивающие игры для детей 6 лет</p>
+  <div style="margin-top:14px"><button class="btn big" data-click="startGame()">▶ Играть</button></div>
+</div>
+
+<!-- 2. ВИДЕО-НАЧАЛО -->
+<div class="screen" id="scr-video">
+  <div class="topbar"><span class="num">Начало</span><span></span></div>
+  <div class="vcenter">
+    <div class="vbox">
+      <video id="vNach" playsinline preload="metadata" poster="video/nachalo_poster.jpg" src="video/nachalo.mp4" style="background:url('video/nachalo_poster.jpg') center/contain no-repeat;"></video>
+    </div>
+    <div class="vbtns">
+      <button class="btn" data-click="playVid('vNach')">▶ Послушать</button>
+      <button class="btn green" data-click="goScreen('scr-ten')">Дальше ➡</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. ЗАДАНИЕ 1. НАЙДИ ИГРУШКУ ПО ТЕНИ -->
+<div class="screen" id="scr-ten">
+  <div class="topbar"><span class="num">Задание 1 из 7 · этап <span id="tenN">1</span> из 3</span><span></span></div>
+  <div class="herohead"><img src="images/balovashka_ura.jpg" alt="Баловашка"><h2>Найди игрушку по тени</h2></div>
+  <div id="tenBody" class="tbody">
+    <p class="sub green" id="tenLead" style="font-weight:bold;">Нажми на тень, потом на нужную игрушку</p>
+    <div class="ten-shadows" id="tenShadows"></div>
+    <p class="sub" id="tenFb">&nbsp;</p>
+    <div class="picopts" id="tenOpts"></div>
+  </div>
+  <div class="reward" id="tenRew">
+    <img src="images/balovashka_serdechki.jpg" alt="Баловашка"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetTen()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-tree')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="tenSkip" style="display:none;margin-top:8px;" data-click="tenFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 4. ЗАДАНИЕ 2. НАРЯДИ ЁЛКУ -->
+<div class="screen" id="scr-tree">
+  <div class="topbar"><span class="num">Задание 2 из 7 · раунд <span id="trN">1</span> из 5</span><span></span></div>
+  <div class="herohead"><img src="images/natasha_ura.jpg" alt="Наташа"><h2>Наряди ёлку</h2></div>
+  <div id="trBody" class="tbody">
+    <p class="sub green" id="trInstr" style="font-weight:bold;"></p>
+    <div class="tree-wrap" id="treeWrap">
+      <svg class="tree" viewBox="0 0 300 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7D32"/><stop offset="1" stop-color="#1B5E20"/></linearGradient>
+          <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43A047"/><stop offset="1" stop-color="#2E7D32"/></linearGradient>
+          <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66BB6A"/><stop offset="1" stop-color="#43A047"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="398" rx="92" ry="11" fill="#2E7D32" opacity=".16"/>
+        <rect x="133" y="330" width="34" height="62" rx="8" fill="#8B5E3C"/>
+        <path d="M150 120 L292 342 Q150 374 8 342 Z" fill="url(#tg3)" stroke="#1B5E20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M150 68 L262 250 Q150 278 38 250 Z" fill="url(#tg2)" stroke="#1B5E20" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M150 12 L232 138 Q150 166 68 138 Z" fill="url(#tg1)" stroke="#1B5E20" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="118" cy="104" r="3.2" fill="#FFF59D"/><circle cx="182" cy="104" r="3.2" fill="#FFF59D"/>
+        <circle cx="96" cy="216" r="3.4" fill="#FFF59D"/><circle cx="204" cy="216" r="3.4" fill="#FFF59D"/>
+        <circle cx="74" cy="312" r="3.6" fill="#FFF59D"/><circle cx="226" cy="312" r="3.6" fill="#FFF59D"/>
+        <circle cx="150" cy="300" r="3.4" fill="#FFF59D"/>
+      </svg>
+      <div id="treeOrn"></div>
+    </div>
+    <p class="sub" id="trFb">&nbsp;</p>
+    <div class="tray" id="trTray"></div>
+  </div>
+  <div class="reward" id="trRew">
+    <img src="images/natasha_serdechki.jpg" alt="Наташа"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetTree()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-gifts')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="trSkip" style="display:none;margin-top:8px;" data-click="treeFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 5. ЗАДАНИЕ 3. ПОДАРКИ -->
+<div class="screen" id="scr-gifts">
+  <div class="topbar"><span class="num">Задание 3 из 7 · подарок <span id="gfN">1</span> из 5</span><span></span></div>
+  <div class="herohead"><img src="images/balovashka_ura.jpg" alt="Баловашка"><h2>Подарки</h2></div>
+  <div id="gfBody" class="tbody">
+    <div class="gift-rec" id="gfRec"></div>
+    <p class="sub green" id="gfQ" style="font-weight:bold;"></p>
+    <div class="gift-bubble" id="gfBubble" style="display:none;"><img src="images/balovashka_dumaet.jpg" alt=""><span id="gfBubbleTxt"></span></div>
+    <p class="sub" id="gfFb">&nbsp;</p>
+    <div class="picopts" id="gfOpts"></div>
+  </div>
+  <div class="reward" id="gfRew">
+    <img src="images/balovashka_serdechki.jpg" alt="Баловашка"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetGifts()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-more')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="gfSkip" style="display:none;margin-top:8px;" data-click="giftFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 6. ЗАДАНИЕ 4. БОЛЬШЕ — МЕНЬШЕ -->
+<div class="screen" id="scr-more">
+  <div class="topbar"><span class="num">Задание 4 из 7 · раунд <span id="mrN">1</span> из 3</span><span></span></div>
+  <div class="herohead"><img src="images/natasha_ura.jpg" alt="Наташа"><h2>Больше — меньше</h2></div>
+  <div id="mrBody" class="tbody">
+    <p class="sub green" id="mrQ" style="font-weight:bold;"></p>
+    <div class="more-groups" id="mrGroups"></div>
+    <p class="expr" id="mrExpr"></p>
+    <p class="sub" id="mrFb">&nbsp;</p>
+  </div>
+  <div class="reward" id="mrRew">
+    <img src="images/natasha_serdechki.jpg" alt="Наташа"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetMore()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-skor')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="mrSkip" style="display:none;margin-top:8px;" data-click="moreFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 7. СКОРОГОВОРКА -->
+<div class="screen" id="scr-skor">
+  <div class="topbar"><span class="num">Скороговорка</span><span></span></div>
+  <div class="vcenter">
+    <p class="biggreen">Скороговорка</p>
+    <p class="sub green" style="font-weight:bold;">Повтори три раза! Сначала медленно, потом быстрее.</p>
+    <div class="vbox" style="margin-top:6px;">
+      <video id="vSkor" playsinline preload="none" poster="video/skorogovorka_poster.jpg" src="video/skorogovorka.mp4" style="background:url('video/skorogovorka_poster.jpg') center/contain no-repeat;"></video>
+    </div>
+    <div class="vbtns"><button class="btn" data-click="playVid('vSkor')">▶ Послушать</button></div>
+    <p id="skorText" style="font-size:clamp(19px,4.6vw,27px);font-weight:bold;line-height:1.3;margin-top:6px;max-width:min(720px,94vw);"></p>
+  </div>
+  <div class="vbtns" style="padding-top:8px;"><button class="btn green" data-click="goScreen('scr-zad')">Дальше ➡</button></div>
+</div>
+
+<!-- 8. ЗАДАНИЕ 5. РЕШИ ЗАДАЧКИ -->
+<div class="screen" id="scr-zad">
+  <div class="topbar"><span class="num">Задание 5 из 7 · задача <span id="zdN">1</span> из 4</span><span></span></div>
+  <div class="herohead"><img src="images/yasha_ura.jpg" alt="Яша"><h2>Реши задачки</h2></div>
+  <div id="zdBody" class="tbody">
+    <p class="ztext" id="zdQ"></p>
+    <div class="zitems" id="zdItems"></div>
+    <p class="expr" id="zdEq"></p>
+    <p class="zans" id="zdAns"></p>
+    <p class="smallblack" id="zdNote" style="display:none;"></p>
+    <div class="opts" id="zdOpts"></div>
+    <p class="feedback" id="zdFb"></p>
+  </div>
+  <div class="reward" id="zdRew">
+    <img src="images/yasha_serdechki.jpg" alt="Яша"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetZad()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-ritm')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="zdSkip" style="display:none;margin-top:8px;" data-click="zadFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 9. ЗАДАНИЕ 6. ПОВТОРИ РИТМ -->
+<div class="screen" id="scr-ritm">
+  <div class="topbar"><span class="num">Задание 6 из 7 · раунд <span id="rtN">1</span> из 6</span><span></span></div>
+  <div class="herohead"><img src="images/natasha_ura.jpg" alt="Наташа"><h2>Повтори ритм</h2></div>
+  <div id="rtBody" class="tbody">
+    <p class="sub green" id="rtLead" style="font-weight:bold;">Слушай ритм и повтори</p>
+    <div class="ritm-btns" id="rtBtns"></div>
+    <div class="ritm-hint" id="rtHint"></div>
+    <div class="vbtns" style="margin-top:2px;"><button class="btn" data-click="ritmReplay()">▶ Послушать ритм</button></div>
+    <p class="sub" id="rtFb">&nbsp;</p>
+  </div>
+  <div class="reward" id="rtRew">
+    <img src="images/natasha_serdechki.jpg" alt="Наташа"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetRitm()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-sym')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="rtSkip" style="display:none;margin-top:8px;" data-click="ritmFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 10. ЗАДАНИЕ 7. ДОРИСУЙ ВТОРУЮ ПОЛОВИНУ -->
+<div class="screen" id="scr-sym">
+  <div class="topbar"><span class="num">Задание 7 из 7 · этап <span id="smN">1</span> из 3</span><span></span></div>
+  <div class="herohead"><img src="images/natasha_ura.jpg" alt="Наташа"><h2>Дорисуй вторую половину</h2></div>
+  <div id="smBody" class="tbody">
+    <p class="sub green" id="smLead" style="font-weight:bold;"></p>
+    <div class="sym-wrap"><canvas id="symCv" width="520" height="520"></canvas></div>
+    <p class="sub" id="smFb">&nbsp;</p>
+  </div>
+  <div class="reward" id="smRew">
+    <img src="images/natasha_serdechki.jpg" alt="Наташа"><div class="big">Молодец!</div>
+    <div class="vbtns"><button class="btn" data-click="resetSym()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-itog')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="smSkip" style="display:none;margin-top:8px;" data-click="symFinish()">Пропустить ➡</button>
+</div>
+
+<!-- 11. ВИДЕО-ИТОГ -->
+<div class="screen" id="scr-itog">
+  <div class="topbar"><span class="num">Итог</span><span></span></div>
+  <div class="vcenter">
+    <div class="vbox"><video id="vItog" playsinline preload="none" poster="video/itog_poster.jpg" src="video/itog.mp4" style="background:url('video/itog_poster.jpg') center/contain no-repeat;"></video></div>
+    <div class="vbtns"><button class="btn" data-click="playVid('vItog')">▶ Посмотреть</button></div>
+  </div>
+  <div class="vbtns" style="padding-top:8px;"><button class="btn green" data-click="goScreen('scr-zvezda')">Дальше ➡</button></div>
+</div>
+
+<!-- 12. ФИНАЛ: ЗВЁЗДОЧКА + МАМЕ -->
+<div class="screen" id="scr-zvezda">
+  <div class="topbar"><span class="num">Звёздочка</span><span></span></div>
+  <div class="vcenter">
+    <div class="vbox" style="max-width:min(560px,92vw);"><video id="vZvez" playsinline preload="none" poster="video/zvezda_poster.jpg" src="video/zvezda.mp4" style="background:url('video/zvezda_poster.jpg') center/contain no-repeat;"></video></div>
+    <div class="vbtns"><button class="btn" data-click="playZvez()">▶ Посмотреть: звёздочка!</button></div>
+    <div id="momBox" style="display:none;max-width:min(640px,94vw);margin-top:10px;">
+      <p class="feedback green" style="font-size:clamp(20px,4.6vw,26px);">Маме 💛</p>
+      <p class="smallblack">Попросите ребёнка повторить скороговорку про Захарика, сосчитать шары на ёлке и рассказать, что он подарил бы близким.</p>
+      <p class="smallblack" style="margin-top:4px;">Играть нужно через день 💛</p>
+    </div>
+    <div class="vbtns"><button class="btn" id="againBtn" style="display:none;" data-click="location.reload()">🔄 Пройти ещё раз</button></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+'use strict';
+
+/* ===== ЗВУК ===== */
+var curAudio = null, voiceTimers = [], tones = [], sndToken = 0;
+function hush() {
+  sndToken++;
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  document.querySelectorAll('video').forEach(function (v) { try { if (!v.muted) v.pause(); } catch (e) {} });
+  voiceTimers.forEach(clearTimeout); voiceTimers = [];
+}
+function hushTones() {
+  tones.forEach(function (o) { try { o.stop(); } catch (e) {} });
+  tones = [];
+}
+function playSound(name, after) {
+  hush();
+  var tok = sndToken;
+  var a = new Audio('sounds/' + name + '.mp3');
+  curAudio = a;
+  var done = false;
+  function fin() {
+    if (done) return;
+    done = true;
+    if (curAudio === a) curAudio = null;
+    if (after && tok === sndToken) after();
+  }
+  a.addEventListener('error', function () { fin(); }, { once: true });
+  a.addEventListener('ended', fin, { once: true });
+  a.play().catch(function () { fin(); });
+}
+function say(name, after) { playSound(name, after); }
+var PRAISE = ['good_molodec', 'good_umnichka', 'good_verno', 'good_da', 'good_tochno', 'good_konechno', 'good_horosho', 'good_ugu', 'good_vnimatelnyj'];
+var HAVE = ['bad_pochti', 'bad_podumaj', 'bad_ne_sovsem'];
+var TR_SAY = ['tr_1', 'tr_2', 'tr_3', 'tr_4', 'tr_5'];
+var GF_SAY = ['gf_1', 'gf_2', 'gf_3', 'gf_4', 'gf_5'];
+var GF_OK = ['gf_1_ok', 'gf_2_ok', 'gf_3_ok', 'gf_4_ok', 'gf_5_ok'];
+var MR_SAY = ['mr_1', 'mr_2', 'mr_3'];
+var MR_E = ['mr_e1', 'mr_e2', 'mr_e3'];
+var ZD_SAY = ['zd_1', 'zd_2', 'zd_3', 'zd_4'];
+var ZD_OK = ['zd_1_ok', 'zd_2_ok', 'zd_3_ok', 'zd_4_ok'];
+var SM_SAY = ['sm_1', 'sm_2', 'sm_3'];
+var SCREEN_SAY = { title_intro:'title_intro', t_intro:'t_intro', tr_intro:'tr_intro', tr_1:'tr_1', tr_2:'tr_2', tr_3:'tr_3', tr_4:'tr_4', tr_5:'tr_5', gf_intro:'gf_intro', gf_b0:'gf_b0', gf_1:'gf_1', gf_2:'gf_2', gf_3:'gf_3', gf_4:'gf_4', gf_5:'gf_5', mr_intro:'mr_intro', mr_1:'mr_1', mr_2:'mr_2', mr_3:'mr_3', mr_e1:'mr_e1', mr_e2:'mr_e2', mr_e3:'mr_e3', skor_intro:'skor_intro', zd_intro:'zd_intro', zd_1:'zd_1', zd_2:'zd_2', zd_3:'zd_3', zd_4:'zd_4', zd_1_ok:'zd_1_ok', zd_2_ok:'zd_2_ok', zd_3_ok:'zd_3_ok', zd_4_ok:'zd_4_ok', rt_intro:'rt_intro', sm_intro:'sm_intro', sm_1:'sm_1', sm_2:'sm_2', sm_3:'sm_3', gf_1_ok:'gf_1_ok', gf_2_ok:'gf_2_ok', gf_3_ok:'gf_3_ok', gf_4_ok:'gf_4_ok', gf_5_ok:'gf_5_ok' };
+var gi = 0, bi = 0;
+function praise(after) { playSound(PRAISE[gi % PRAISE.length], after); gi++; }
+function almost() { playSound(HAVE[bi % HAVE.length]); bi++; }
+function playVid(id) {
+  var v = document.getElementById(id);
+  hush();
+  v.muted = false;
+  v.play().catch(function () { v.muted = true; v.play().catch(function () {}); });
+}
+
+/* грустный герой при ошибке */
+var HEROES = { yasha: 'images/pochti_yasha.jpg', natasha: 'images/udivlena_natasha.jpg', balovashka: 'images/pochti_balovashka.jpg' };
+var curHero = 'yasha', sadTimer = null;
+function setHero(h) { curHero = h; document.getElementById('sadImg').src = HEROES[h]; }
+function showSad() {
+  var p = document.getElementById('sadPop');
+  p.classList.add('show');
+  clearTimeout(sadTimer);
+  sadTimer = setTimeout(function () { p.classList.remove('show'); }, 1500);
+}
+
+/* ===== ЭКРАНЫ ===== */
+var curScreen = 'scr-title';
+var ONSHOW = {
+  'scr-title': function () { try { document.getElementById('logoV').play().catch(function () {}); } catch (e) {} },
+  'scr-video': function () { preloadV('vNach'); setTimeout(function () { if (curScreen === 'scr-video') playVid('vNach'); }, 400); },
+  'scr-ten': function () { setHero('balovashka'); resetTen(); say('t_intro'); },
+  'scr-tree': function () { setHero('natasha'); resetTree(); },
+  'scr-gifts': function () { setHero('balovashka'); resetGifts(); },
+  'scr-more': function () { setHero('natasha'); resetMore(); },
+  'scr-skor': function () { preloadV('vSkor'); document.getElementById('skorText').innerHTML = pw('Подарили фонарик Захарику. Захарик светил фонариком!'); say('skor_intro'); },
+  'scr-zad': function () { setHero('yasha'); resetZad(); },
+  'scr-ritm': function () { setHero('natasha'); resetRitm(); },
+  'scr-sym': function () { setHero('natasha'); resetSym(); },
+  'scr-itog': function () { preloadV('vItog'); setTimeout(function () { if (curScreen === 'scr-itog') playVid('vItog'); }, 400); },
+  'scr-zvezda': function () { preloadV('vZvez'); playZvez(); }
+};
+function showScreen(id) {
+  hush(); hushTones();
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  curScreen = id;
+  if (id === 'scr-title') { var lv = document.getElementById('logoV'); try { lv.play().catch(function () {}); } catch (e) {} }
+  if (ONSHOW[id]) ONSHOW[id]();
+  window.scrollTo(0, 0);
+}
+function goScreen(id) { showScreen(id); }
+function preloadV(id) { var v = document.getElementById(id); try { v.preload = 'auto'; v.load(); } catch (e) {} }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function tap(el, fn) {
+  var last = 0;
+  function h(e) {
+    var t = Date.now();
+    if (t - last < 400) return;
+    last = t;
+    fn.call(el, e);
+  }
+  el.addEventListener('pointerdown', h);
+  el.addEventListener('click', h);
+  el.style.touchAction = 'manipulation';
+}
+function pw(text) {
+  var out = '';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if ('аеёиоуыэюяАЕЁИОУЫЭЮЯ'.indexOf(ch) >= 0) out += '<span class="vowel">' + ch + '</span>';
+    else if ('бвгджзйклмнпрстфхцчшщъьБВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬ'.indexOf(ch) >= 0) out += '<span class="cons">' + ch + '</span>';
+    else out += ch;
+  }
+  return out;
+}
+var AC = null;
+function ac() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(freq, dur, type, vol) {
+  try {
+    var c = ac();
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = freq;
+    o.connect(g); g.connect(c.destination);
+    var t = c.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.onended = function () { var k = tones.indexOf(o); if (k >= 0) tones.splice(k, 1); };
+    tones.push(o);
+    o.start(t); o.stop(t + dur + 0.03);
+  } catch (e) {}
+}
+function ding() { tone(920, 0.14, 'sine', 0.28); tone(1380, 12e-2, 'sine', 0.16); }
+function jingle() { tone(660, 0.13, 'sine', 0.2); setTimeout(function () { tone(880, 0.13, 'sine', 0.2); }, 110); setTimeout(function () { tone(1320, 0.26, 'sine', 0.2); }, 230); }
+function confetti() {
+  var ch = ['❄️', '⭐', '✨', '🎉', '🎊'];
+  for (var i = 0; i < 24; i++) {
+    var s = document.createElement('span');
+    s.className = 'conf'; s.textContent = ch[i % ch.length];
+    s.style.left = (Math.random() * 96) + 'vw';
+    s.style.animationDuration = (1.3 + Math.random() * 1.2) + 's';
+    s.style.animationDelay = (Math.random() * 0.25) + 's';
+    s.style.fontSize = (16 + Math.random() * 14) + 'px';
+    document.body.appendChild(s);
+    setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(s), 3300);
+  }
+}
+
+/* ===== ТИТУЛ: снежинки + старт ===== */
+(function () {
+  var box = document.getElementById('snowBox');
+  if (!box) return;
+  var chars = ['❄', '❅', '❆', '✼', '•'];
+  for (var i = 0; i < 16; i++) {
+    var s = document.createElement('span');
+    s.textContent = chars[i % chars.length];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = (10 + Math.random() * 16) + 'px';
+    s.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+    s.style.animationDuration = (7 + Math.random() * 7).toFixed(1) + 's';
+    s.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's';
+    box.appendChild(s);
+  }
+})();
+var titleStarted = false;
+function startGame() {
+  if (titleStarted) return;
+  titleStarted = true;
+  var moved = false;
+  function goV() { if (moved) return; moved = true; goScreen('scr-video'); }
+  var tm = setTimeout(goV, 5200);
+  playSound('title_intro', function () { clearTimeout(tm); setTimeout(goV, 250); });
+}
+
+/* ===== ОБЩИЕ ДАННЫЕ КАРТИНОК ===== */
+var ITEMS = {
+  ball_red: { img: 'images/ball_red.jpg', cap: 'красный шар' },
+  ball_blue: { img: 'images/ball_blue.jpg', cap: 'синий шар' },
+  bell: { img: 'images/bell.jpg', cap: 'колокольчик' },
+  icicle: { img: 'images/icicle.jpg', cap: 'сосулька' },
+  lantern: { img: 'images/lantern.jpg', cap: 'фонарик' },
+  star: { img: 'images/star.jpg', cap: 'звёздочка' },
+  snowflake: { img: 'images/snowflake.jpg', cap: 'снежинка' },
+  gift: { img: 'images/gift.jpg', cap: 'подарок' },
+  doll: { img: 'images/doll.jpg', cap: 'кукла' },
+  bear: { img: 'images/bear.jpg', cap: 'мишка' },
+  perfume: { img: 'images/perfume.jpg', cap: 'духи' },
+  drill: { img: 'images/drill.jpg', cap: 'дрель' },
+  bone: { img: 'images/bone.jpg', cap: 'косточки' }
+};
+function makePicOpt(key) {
+  var it = ITEMS[key];
+  var d = document.createElement('div');
+  d.className = 'picopt';
+  d.innerHTML = '<img src="' + it.img + '" alt=""><div class="cap">' + pw(it.cap) + '</div>';
+  return d;
+}
+
+/* ===== ЗАДАНИЕ 1. НАЙДИ ИГРУШКУ ПО ТЕНИ ===== */
+function starPts(cx, cy, R, r) {
+  var p = [];
+  for (var i = 0; i < 10; i++) {
+    var a = -Math.PI / 2 + i * Math.PI / 5;
+    var rad = (i % 2) ? r : R;
+    p.push((cx + rad * Math.cos(a)).toFixed(1) + ',' + (cy + rad * Math.sin(a)).toFixed(1));
+  }
+  return p.join(' ');
+}
+var SIL = {
+  ball: '<svg viewBox="0 0 100 100"><g fill="#33403A"><rect x="47" y="8" width="6" height="11" rx="3"/><rect x="43" y="17" width="14" height="10" rx="3"/><circle cx="50" cy="57" r="31"/></g></svg>',
+  star: '<svg viewBox="0 0 100 100"><polygon points="' + starPts(50, 53, 41, 17) + '" fill="#33403A"/><rect x="45" y="6" width="10" height="9" rx="3" fill="#33403A"/></svg>',
+  bell: '<svg viewBox="0 0 100 100"><g fill="#33403A"><rect x="46" y="8" width="8" height="10" rx="3"/><path d="M50 16c-12 0-19 9-20 23-1 13-5 22-11 30-.9 1.5-1 3 .9 3h60.2c1.9 0 1.8-1.5.9-3-6-8-10-17-11-30-1-14-8-23-20-23z"/><circle cx="50" cy="83" r="6"/></g></svg>',
+  icicle: '<svg viewBox="0 0 100 100"><g fill="#33403A"><rect x="44" y="6" width="12" height="9" rx="3"/><path d="M50 13c7 11 15 25 15 39 0 16-9 32-15 42-6-10-15-26-15-42 0-14 8-28 15-39z"/></g></svg>'
+};
+SIL.ball_blue = SIL.ball;
+var TEN_STAGES = [
+  { shadows: ['ball_blue'], opts: ['ball_blue', 'star', 'bell'] },
+  { shadows: ['star', 'bell', 'icicle'], opts: ['star', 'bell', 'icicle', 'ball_blue'] },
+  { shadows: ['ball_blue', 'star', 'bell', 'icicle'], opts: ['ball_blue', 'star', 'bell', 'icicle'] }
+];
+var tenSt = 0, tenSel = null, tenErr = 0, tenBusy = false, tenLeft = 0;
+function resetTen() {
+  tenSt = 0; tenErr = 0; tenBusy = false; tenSel = null;
+  document.getElementById('tenRew').classList.remove('show');
+  document.getElementById('tenSkip').style.display = 'none';
+  document.getElementById('tenBody').style.display = 'flex';
+  tenShow();
+}
+function tenShow() {
+  var S = TEN_STAGES[tenSt];
+  document.getElementById('tenN').textContent = tenSt + 1;
+  document.getElementById('tenLead').textContent = 'Нажми на тень, потом на нужную игрушку';
+  document.getElementById('tenFb').innerHTML = '&nbsp;';
+  tenSel = null; tenBusy = false;
+  tenLeft = S.shadows.length;
+  var sb = document.getElementById('tenShadows'); sb.innerHTML = '';
+  S.shadows.forEach(function (k) {
+    var d = document.createElement('div');
+    d.className = 'ten-sh'; d.dataset.k = k;
+    d.innerHTML = SIL[k];
+    tap(d, function () {
+      if (tenBusy || d.classList.contains('done')) return;
+      document.querySelectorAll('.ten-sh').forEach(function (x) { x.classList.remove('sel'); });
+      d.classList.add('sel'); tenSel = d;
+      tone(660, 0.08, 'sine', 0.15);
+    });
+    sb.appendChild(d);
+  });
+  var ob = document.getElementById('tenOpts'); ob.innerHTML = '';
+  shuffle(S.opts.slice()).forEach(function (k) {
+    var d = makePicOpt(k); d.dataset.k = k;
+    tap(d, function () { tenPick(k, d); });
+    ob.appendChild(d);
+  });
+}
+function tenPick(k, el) {
+  if (tenBusy) return;
+  if (!tenSel) {
+    var unfilled = document.querySelectorAll('.ten-sh:not(.done)');
+    if (unfilled.length === 1) tenSel = unfilled[0];
+    else { document.getElementById('tenFb').textContent = 'Сначала нажми на тень.'; return; }
+  }
+  if (tenSel.dataset.k === k) {
+    var sh = tenSel;
+    sh.classList.remove('sel');
+    sh.classList.add('done');
+    sh.innerHTML = '<img src="' + ITEMS[k].img + '" alt="">';
+    el.classList.add('used');
+    ding();
+    tenSel = null;
+    tenLeft--;
+    if (tenLeft === 0) tenStageDone();
+  } else {
+    tenErr++; almost(); showSad();
+    el.classList.add('shake'); setTimeout(function () { el.classList.remove('shake'); }, 450);
+    document.getElementById('tenFb').textContent = 'Почти! Посмотри на тень внимательно.';
+    if (tenErr >= 3) document.getElementById('tenSkip').style.display = 'inline-block';
+  }
+}
+function tenStageDone() {
+  tenBusy = true;
+  document.getElementById('tenFb').innerHTML = '<span class="green">Молодец!</span>';
+  tenSt++;
+  setTimeout(function () {
+    if (tenSt >= TEN_STAGES.length) tenFinish(); else tenShow();
+  }, 900);
+}
+function tenFinish() {
+  document.getElementById('tenBody').style.display = 'none';
+  document.getElementById('tenSkip').style.display = 'none';
+  document.getElementById('tenRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+
+/* ===== ЗАДАНИЕ 2. НАРЯДИ ЁЛКУ ===== */
+var TREE_HANG = [[50, 22], [38, 30], [62, 30], [30, 42], [70, 42], [42, 54], [58, 54], [22, 62], [36, 64], [50, 66], [64, 64], [78, 62]];
+var TREE_TOP = [50, 7];
+var TREE_UNDER = [[34, 91], [66, 91]];
+var TREE_ROUNDS = [
+  { text: 'Повесь на ёлочку 3 красных шарика', target: 'ball_red', n: 3, tray: ['ball_red', 'ball_blue', 'star'], hint: 'Почти! Нужны красные шарики.' },
+  { text: 'Повесь на ёлочку 4 колокольчика', target: 'bell', n: 4, tray: ['bell', 'ball_red', 'snowflake'], hint: 'Почти! Нужны колокольчики.' },
+  { text: 'Повесь на ёлочку 5 фонариков', target: 'lantern', n: 5, tray: ['lantern', 'bell', 'snowflake'], hint: 'Почти! Нужны фонарики.' },
+  { text: 'Помести на ёлочку верхушку', target: 'star', n: 1, top: true, tray: ['star', 'lantern', 'bell'], hint: 'Почти! Нам нужна звёздочка-верхушка.' },
+  { text: 'Положи под ёлку 2 подарка — куколку и мишку', set: ['doll', 'bear'], n: 2, under: true, tray: ['doll', 'bear'], hint: 'Почти! Нужны куколка и мишка.' }
+];
+var trI = 0, trPlaced = 0, trDone = {}, trErr = 0, trBusy = false, trHang = 0;
+function resetTree() {
+  trI = 0; trPlaced = 0; trErr = 0; trBusy = false; trDone = {}; trHang = 0;
+  document.getElementById('treeOrn').innerHTML = '';
+  document.getElementById('trRew').classList.remove('show');
+  document.getElementById('trSkip').style.display = 'none';
+  document.getElementById('trBody').style.display = 'flex';
+  treeShow();
+  say('tr_intro', function () { if (curScreen === 'scr-tree' && trI === 0) say('tr_1'); });
+}
+function treeShow() {
+  var R = TREE_ROUNDS[trI];
+  trPlaced = 0; trDone = {}; trBusy = false;
+  document.getElementById('trN').textContent = trI + 1;
+  document.getElementById('trInstr').innerHTML = pw(R.text);
+  document.getElementById('trFb').innerHTML = '&nbsp;';
+  var box = document.getElementById('trTray'); box.innerHTML = '';
+  shuffle(R.tray.slice()).forEach(function (k) {
+    var it = ITEMS[k];
+    var d = document.createElement('div');
+    d.className = 'tray-item'; d.dataset.k = k;
+    d.innerHTML = '<img src="' + it.img + '" alt=""><div class="cap">' + pw(it.cap) + '</div>';
+    tap(d, function () { treePick(k, d); });
+    box.appendChild(d);
+  });
+}
+function treePick(k, el) {
+  if (trBusy) return;
+  var R = TREE_ROUNDS[trI];
+  var ok;
+  if (R.set) ok = (R.set.indexOf(k) >= 0 && !trDone[k]);
+  else ok = (k === R.target && trPlaced < R.n);
+  if (!ok) {
+    trErr++; almost(); showSad();
+    el.classList.add('wrong'); setTimeout(function () { el.classList.remove('wrong'); }, 450);
+    document.getElementById('trFb').textContent = R.hint;
+    if (trErr >= 3) document.getElementById('trSkip').style.display = 'inline-block';
+    return;
+  }
+  trBusy = true;
+  var wrap = document.getElementById('treeWrap').getBoundingClientRect();
+  var spot;
+  if (R.top) spot = TREE_TOP;
+  else if (R.under) spot = (k === 'doll') ? TREE_UNDER[0] : TREE_UNDER[1];
+  else { spot = TREE_HANG[trHang]; trHang++; }
+  var tx = wrap.left + spot[0] / 100 * wrap.width;
+  var ty = wrap.top + spot[1] / 100 * wrap.height;
+  var imgEl = el.querySelector('img');
+  flyOrn(imgEl.src, imgEl, tx, ty, function () {
+    var o = document.createElement('img');
+    o.className = 'orn' + (R.top ? ' top' : '');
+    o.src = imgEl.src; o.alt = '';
+    o.style.left = spot[0] + '%'; o.style.top = spot[1] + '%';
+    document.getElementById('treeOrn').appendChild(o);
+    ding();
+    if (R.set) { trDone[k] = true; if (trDone[R.set[0]] && trDone[R.set[1]]) treeRoundDone(); else trBusy = false; }
+    else { trPlaced++; if (trPlaced >= R.n) treeRoundDone(); else trBusy = false; }
+  });
+}
+function flyOrn(src, fromEl, tx, ty, cb) {
+  var r = fromEl.getBoundingClientRect();
+  var im = document.createElement('img');
+  im.src = src; im.alt = '';
+  im.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;z-index:80;pointer-events:none;transition:transform .55s cubic-bezier(.3,.6,.3,1);';
+  document.body.appendChild(im);
+  requestAnimationFrame(function () {
+    im.style.transform = 'translate(' + (tx - r.left - r.width / 2) + 'px,' + (ty - r.top - r.height / 2) + 'px) scale(.7) rotate(360deg)';
+  });
+  setTimeout(function () { if (im.parentNode) im.parentNode.removeChild(im); cb && cb(); }, 580);
+}
+function treeRoundDone() {
+  trBusy = true;
+  document.getElementById('trFb').innerHTML = '<span class="green">Молодец!</span>';
+  trI++;
+  setTimeout(function () {
+    if (trI >= TREE_ROUNDS.length) treeFinish(); else { treeShow(); say(TR_SAY[trI]); }
+  }, 900);
+}
+function treeFinish() {
+  document.getElementById('trBody').style.display = 'none';
+  document.getElementById('trSkip').style.display = 'none';
+  document.getElementById('trRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+
+/* ===== ЗАДАНИЕ 3. ПОДАРКИ ===== */
+var GIFT_REC = {
+  mama: '<img src="images/mama.jpg" alt="Мама">',
+  papa: '<img src="images/papa.jpg" alt="Папа">',
+  natasha: '<img src="images/natasha_ura.jpg" alt="Наташа">',
+  zahar: '<img src="images/zahar.jpg" alt="Захарик">',
+  yasha_bal: '<img src="images/yasha_ura.jpg" alt="Яша"><img src="images/balovashka_ura.jpg" alt="Баловашка">'
+};
+var GIFTS = [
+  { rec: 'mama', q: 'Что подарим маме?', ok: 'perfume', opts: ['perfume', 'drill', 'bone'], bubble: 'Баловашка: «Может, маме косточки подарим?»' },
+  { rec: 'papa', q: 'Что подарим папе?', ok: 'drill', opts: ['drill', 'perfume', 'doll'] },
+  { rec: 'natasha', q: 'Что подарим Наташеньке?', ok: 'doll', opts: ['doll', 'bone', 'lantern'] },
+  { rec: 'zahar', q: 'Что подарим Захару?', ok: 'lantern', opts: ['lantern', 'perfume', 'doll'] },
+  { rec: 'yasha_bal', q: 'Что подарим Яше и Баловашке?', ok: 'bone', opts: ['bone', 'doll', 'lantern'] }
+];
+var gfI = 0, gfErr = 0, gfBusy = false;
+function resetGifts() {
+  gfI = 0; gfErr = 0; gfBusy = false;
+  document.getElementById('gfRew').classList.remove('show');
+  document.getElementById('gfSkip').style.display = 'none';
+  document.getElementById('gfBody').style.display = 'flex';
+  giftShow();
+  say('gf_intro', function () {
+    if (curScreen !== 'scr-gifts' || gfI !== 0) return;
+    say('gf_1', function () { if (curScreen === 'scr-gifts' && gfI === 0) say('gf_b0'); });
+  });
+}
+function giftShow() {
+  var R = GIFTS[gfI];
+  gfBusy = false;
+  document.getElementById('gfN').textContent = gfI + 1;
+  document.getElementById('gfRec').innerHTML = GIFT_REC[R.rec];
+  document.getElementById('gfQ').innerHTML = pw(R.q);
+  document.getElementById('gfFb').innerHTML = '&nbsp;';
+  var bub = document.getElementById('gfBubble');
+  if (R.bubble) { bub.style.display = 'flex'; document.getElementById('gfBubbleTxt').innerHTML = pw(R.bubble); }
+  else bub.style.display = 'none';
+  var box = document.getElementById('gfOpts'); box.innerHTML = '';
+  shuffle(R.opts.slice()).forEach(function (k) {
+    var d = makePicOpt(k); d.dataset.k = k;
+    tap(d, function () { giftPick(k, d); });
+    box.appendChild(d);
+  });
+  if (gfI > 0) say(GF_SAY[gfI]);
+}
+function giftPick(k, el) {
+  if (gfBusy) return;
+  var R = GIFTS[gfI];
+  if (k !== R.ok) {
+    gfErr++; almost(); showSad();
+    el.classList.add('shake'); setTimeout(function () { el.classList.remove('shake'); }, 450);
+    document.getElementById('gfFb').textContent = 'Почти! Подумай, что подойдёт.';
+    if (gfErr >= 3) document.getElementById('gfSkip').style.display = 'inline-block';
+    return;
+  }
+  gfBusy = true;
+  el.classList.add('ok');
+  ding();
+  document.getElementById('gfFb').innerHTML = '<span class="green">Молодец!</span>';
+  var gi = gfI; gfI++;
+  say(GF_OK[gi], function () {
+    if (gfI >= GIFTS.length) giftFinish(); else giftShow();
+  });
+}
+function giftFinish() {
+  document.getElementById('gfBody').style.display = 'none';
+  document.getElementById('gfSkip').style.display = 'none';
+  document.getElementById('gfRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+
+/* ===== ЗАДАНИЕ 4. БОЛЬШЕ — МЕНЬШЕ ===== */
+var MORE = [
+  { q: 'Где меньше?', a: 4, b: 6, ka: 'ball_red', kb: 'ball_blue', ok: 'left', expr: '4 < 6' },
+  { q: 'Где больше?', a: 5, b: 7, ka: 'bell', kb: 'snowflake', ok: 'right', expr: '7 > 5' },
+  { q: 'Где меньше?', a: 8, b: 3, ka: 'star', kb: 'lantern', ok: 'right', expr: '3 < 8' }
+];
+var mrI = 0, mrErr = 0, mrBusy = false;
+function resetMore() {
+  mrI = 0; mrErr = 0; mrBusy = false;
+  document.getElementById('mrRew').classList.remove('show');
+  document.getElementById('mrSkip').style.display = 'none';
+  document.getElementById('mrBody').style.display = 'flex';
+  moreShow();
+  say('mr_intro', function () { if (curScreen === 'scr-more' && mrI === 0) say('mr_1'); });
+}
+function moreShow() {
+  var R = MORE[mrI];
+  mrBusy = false;
+  document.getElementById('mrN').textContent = mrI + 1;
+  document.getElementById('mrQ').textContent = R.q;
+  document.getElementById('mrExpr').textContent = '';
+  document.getElementById('mrFb').innerHTML = '&nbsp;';
+  var box = document.getElementById('mrGroups'); box.innerHTML = '';
+  ['left', 'right'].forEach(function (side) {
+    var d = document.createElement('div');
+    d.className = 'more-group';
+    var n = side === 'left' ? R.a : R.b;
+    var k = side === 'left' ? R.ka : R.kb;
+    var html = '';
+    for (var i = 0; i < n; i++) html += '<img class="it" src="' + ITEMS[k].img + '" alt="">';
+    d.innerHTML = html;
+    tap(d, function () { morePick(side, d); });
+    box.appendChild(d);
+  });
+  if (mrI > 0) say(MR_SAY[mrI]);
+}
+function morePick(side, el) {
+  if (mrBusy) return;
+  var R = MORE[mrI];
+  if (side !== R.ok) {
+    mrErr++; almost(); showSad();
+    el.classList.add('shake'); setTimeout(function () { el.classList.remove('shake'); }, 450);
+    document.getElementById('mrFb').textContent = 'Почти! Посчитай ещё раз.';
+    if (mrErr >= 3) document.getElementById('mrSkip').style.display = 'inline-block';
+    return;
+  }
+  mrBusy = true;
+  el.classList.add('ok');
+  document.getElementById('mrExpr').textContent = R.expr;
+  ding();
+  document.getElementById('mrFb').innerHTML = '<span class="green">Молодец!</span>';
+  var mi = mrI; mrI++;
+  say(MR_E[mi], function () {
+    if (mrI >= MORE.length) moreFinish(); else moreShow();
+  });
+}
+function moreFinish() {
+  document.getElementById('mrBody').style.display = 'none';
+  document.getElementById('mrSkip').style.display = 'none';
+  document.getElementById('mrRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+
+/* ===== ЗАДАНИЕ 5. РЕШИ ЗАДАЧКИ ===== */
+var ZAD = [
+  { q: 'На ёлке 4 красных шара и 3 синих. Сколько шаров всего?', ok: 7, opts: [6, 7, 8], expr: '4 + 3 = ?', full: '4 + 3 = 7', ans: 'Ответ: всего 7 шаров.',
+    rows: [{ img: 'images/ball_red.jpg', n: 4 }, { img: 'images/ball_blue.jpg', n: 3, delay: 450 }] },
+  { q: 'У Захарика 8 фонариков, 2 он подарил. Сколько осталось?', ok: 6, opts: [5, 6, 7], expr: '8 − 2 = ?', full: '8 − 2 = 6', ans: 'Ответ: осталось 6 фонариков.',
+    rows: [{ img: 'images/lantern.jpg', n: 6 }, { img: 'images/lantern.jpg', n: 2, fade: 2, delay: 450 }] },
+  { q: 'На ветку упала 5 снежинок, а потом ещё 3. Сколько снежинок стало?', ok: 8, opts: [7, 8, 9], expr: '5 + 3 = ?', full: '5 + 3 = 8', ans: 'Ответ: стало 8 снежинок.',
+    rows: [{ img: 'images/snowflake.jpg', n: 5 }, { img: 'images/snowflake.jpg', n: 3, delay: 450 }] },
+  { q: 'В мешке 9 подарков, 4 достали. Сколько подарков осталось в мешке?', ok: 5, opts: [4, 5, 6], expr: '9 − 4 = ?', full: '9 − 4 = 5', ans: 'Ответ: в мешке осталось 5 подарков.',
+    note: 'Баловашка насчитал 9. А сколько подарков осталось в мешке?',
+    rows: [{ img: 'images/gift.jpg', n: 5 }, { img: 'images/gift.jpg', n: 4, fade: 4, delay: 450 }] }
+];
+var zdI = 0, zdErr = 0, zdBusy = false, zdTimers = [];
+function resetZad() {
+  zdI = 0; zdErr = 0; zdBusy = false;
+  document.getElementById('zdRew').classList.remove('show');
+  document.getElementById('zdSkip').style.display = 'none';
+  document.getElementById('zdBody').style.display = 'flex';
+  zadShow();
+  say('zd_intro', function () { if (curScreen === 'scr-zad' && zdI === 0) say('zd_1'); });
+}
+function zadBuildItems(r) {
+  zdTimers.forEach(clearTimeout); zdTimers = [];
+  var box = document.getElementById('zdItems');
+  box.innerHTML = '';
+  var groups = [];
+  r.rows.forEach(function (g) {
+    var arr = [];
+    for (var i = 0; i < g.n; i++) {
+      var im = document.createElement('img');
+      im.className = 'zitem'; im.src = g.img; im.alt = '';
+      box.appendChild(im); arr.push(im);
+    }
+    groups.push({ arr: arr, delay: g.delay || 0, fade: g.fade || 0 });
+  });
+  groups.forEach(function (gr) {
+    zdTimers.push(setTimeout(function () { gr.arr.forEach(function (im) { im.classList.add('show'); }); }, 80 + gr.delay));
+    if (gr.fade) gr.arr.forEach(function (im) { zdTimers.push(setTimeout(function () { im.classList.add('pale'); }, 80 + gr.delay + 700)); });
+  });
+}
+function zadShow() {
+  var r = ZAD[zdI];
+  document.getElementById('zdN').textContent = zdI + 1;
+  zadBuildItems(r);
+  document.getElementById('zdQ').textContent = r.q;
+  document.getElementById('zdEq').textContent = r.expr;
+  var ans = document.getElementById('zdAns'); ans.textContent = ''; ans.classList.remove('show');
+  var note = document.getElementById('zdNote');
+  if (r.note) { note.style.display = 'block'; note.textContent = r.note; } else note.style.display = 'none';
+  document.getElementById('zdFb').textContent = '';
+  var box = document.getElementById('zdOpts'); box.innerHTML = '';
+  shuffle(r.opts.slice()).forEach(function (v) {
+    var b = document.createElement('button');
+    b.className = 'opt'; b.textContent = v;
+    tap(b, function () { zadPick(v, b); });
+    box.appendChild(b);
+  });
+  if (zdI > 0) say(ZD_SAY[zdI]);
+}
+function zadPick(v, b) {
+  if (zdBusy) return;
+  var r = ZAD[zdI];
+  if (v !== r.ok) {
+    zdErr++; almost(); showSad();
+    b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 450);
+    document.getElementById('zdFb').textContent = 'Почти! Посчитай ещё раз.';
+    if (zdErr >= 3) document.getElementById('zdSkip').style.display = 'inline-block';
+    return;
+  }
+  zdBusy = true;
+  b.classList.add('pick');
+  document.getElementById('zdEq').textContent = r.full;
+  var ans = document.getElementById('zdAns'); ans.textContent = r.ans; ans.classList.add('show');
+  ding();
+  var zi = zdI; zdI++;
+  say(ZD_OK[zi], function () {
+    zdBusy = false;
+    if (zdI >= ZAD.length) zadFinish(); else zadShow();
+  });
+}
+function zadFinish() {
+  document.getElementById('zdBody').style.display = 'none';
+  document.getElementById('zdSkip').style.display = 'none';
+  document.getElementById('zdRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+
+/* ===== ЗАДАНИЕ 6. ПОВТОРИ РИТМ ===== */
+var RITM = [
+  { seq: ['blue', 'red'] },
+  { seq: ['blue', 'blue', 'red'] },
+  { seq: ['red', 'blue', 'red', 'blue'] },
+  { seq: ['blue', 'red', 'red', 'blue', 'red'], hint: true },
+  { seq: ['red', 'blue', 'blue', 'red', 'blue', 'red'], hint: true, bonus: true }
+];
+var rtI = 0, rtPos = 0, rtBusy = false, rtErr = 0, rtTimers = [], rtIntroDone = false;
+function resetRitm() {
+  rtI = 0; rtPos = 0; rtBusy = false; rtErr = 0; rtIntroDone = false;
+  rtTimers.forEach(clearTimeout); rtTimers = [];
+  document.getElementById('rtRew').classList.remove('show');
+  document.getElementById('rtSkip').style.display = 'none';
+  document.getElementById('rtBody').style.display = 'flex';
+  ritmShow();
+}
+function ritmShow() {
+  var R = RITM[rtI];
+  rtPos = 0; rtBusy = false;
+  document.getElementById('rtN').textContent = rtI + 1;
+  document.getElementById('rtLead').textContent = (R.bonus ? 'Бонус! ' : '') + 'Слушай ритм и повтори — ' + ritmN(R.seq.length);
+  document.getElementById('rtFb').innerHTML = '&nbsp;';
+  var box = document.getElementById('rtBtns'); box.innerHTML = '';
+  [['blue', 'ball_blue', 'синий шар'], ['red', 'ball_red', 'красный шар']].forEach(function (row) {
+    var d = document.createElement('div');
+    d.className = 'ritm-btn'; d.dataset.k = row[0];
+    d.innerHTML = '<img src="' + ITEMS[row[1]].img + '" alt=""><div class="cap">' + pw(row[2]) + '</div>';
+    tap(d, function () { ritmTap(row[0]); });
+    box.appendChild(d);
+  });
+  var hb = document.getElementById('rtHint'); hb.innerHTML = '';
+  if (R.hint) R.seq.forEach(function (c) { hb.innerHTML += '<img src="' + ITEMS[c === 'blue' ? 'ball_blue' : 'ball_red'].img + '" alt="">'; });
+  rtBusy = true;
+  if (!rtIntroDone) {
+    rtIntroDone = true;
+    say('rt_intro', function () { if (curScreen === 'scr-ritm') ritmPlay(); });
+  } else {
+    ritmPlay();
+  }
+}
+function ritmN(n) { return n + ' ' + ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'нажатия' : 'нажатий'); }
+function ritmReplay() { if (curScreen === 'scr-ritm') { document.getElementById('rtFb').innerHTML = '&nbsp;'; ritmPlay(); } }
+function ritmFlash(c) {
+  var d = document.querySelector('.ritm-btn[data-k="' + c + '"]');
+  if (!d) return;
+  d.classList.add('flash');
+  setTimeout(function () { d.classList.remove('flash'); }, 380);
+  tone(c === 'blue' ? 660 : 880, 0.16, 'sine', 0.25);
+}
+function ritmPlay() {
+  var R = RITM[rtI];
+  rtBusy = true; rtPos = 0;
+  rtTimers.forEach(clearTimeout); rtTimers = [];
+  R.seq.forEach(function (c, i) {
+    rtTimers.push(setTimeout(function () { ritmFlash(c); }, 500 + i * 620));
+  });
+  rtTimers.push(setTimeout(function () { if (curScreen === 'scr-ritm') { rtBusy = false; rtPos = 0; } }, 500 + R.seq.length * 620 + 250));
+}
+function ritmTap(c) {
+  if (rtBusy) return;
+  var R = RITM[rtI];
+  ritmFlash(c);
+  if (c === R.seq[rtPos]) {
+    rtPos++;
+    if (rtPos >= R.seq.length) {
+      rtBusy = true; ding();
+      document.getElementById('rtFb').innerHTML = '<span class="green">Молодец!</span>';
+      rtI++;
+      rtTimers.push(setTimeout(function () {
+        if (rtI >= RITM.length) ritmFinish(); else ritmShow();
+      }, 900));
+    }
+  } else {
+    rtErr++; almost(); showSad();
+    document.getElementById('rtFb').textContent = 'Почти! Послушай ещё раз.';
+    rtBusy = true; rtPos = 0;
+    if (rtErr >= 3) document.getElementById('rtSkip').style.display = 'inline-block';
+    rtTimers.push(setTimeout(function () { if (curScreen === 'scr-ritm') ritmPlay(); }, 1100));
+  }
+}
+function ritmFinish() {
+  rtTimers.forEach(clearTimeout); rtTimers = [];
+  document.getElementById('rtBody').style.display = 'none';
+  document.getElementById('rtSkip').style.display = 'none';
+  document.getElementById('rtRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+
+/* ===== ЗАДАНИЕ 7. ДОРИСУЙ ВТОРУЮ ПОЛОВИНУ ===== */
+var SYM_SHAPES = [
+  { name: 'ёлочка', color: '#43A047', stroke: '#1B5E20',
+    half: [[0, .02], [.21, .26], [.105, .26], [.322, .54], [.196, .54], [.42, .84], [.084, .84], [.084, .98], [0, .98]] },
+  { name: 'звёздочка', color: '#F9A825', stroke: '#B26A00', star: true },
+  { name: 'фонарик', color: '#FB8C00', stroke: '#E65100',
+    half: [[0, .03], [.07, .03], [.07, .08], [.13, .16], [.19, .19], [.14, .24], [.16, .62], [.21, .68], [.21, .90], [.14, .97], [0, .97]] }
+];
+var symI = 0, symTargets = [], symCovered = [], symStrokes = [], symDown = false, symDone = false, symBusy = false, symReady = false, symTimer = null;
+function symPoly(sh) {
+  if (sh.star) {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var a = -Math.PI / 2 + i * Math.PI / 5;
+      var rad = (i % 2) ? .19 : .44;
+      pts.push([rad * Math.cos(a), .52 + rad * Math.sin(a)]);
+    }
+    return pts;
+  }
+  var half = sh.half, out = half.slice();
+  for (var j = half.length - 1; j >= 0; j--) { if (Math.abs(half[j][0]) > 1e-6) out.push([-half[j][0], half[j][1]]); }
+  return out;
+}
+function symPx(pts, W) { return pts.map(function (p) { return [W / 2 + p[0] * W, p[1] * W]; }); }
+function symPath(ctx, px) {
+  ctx.moveTo(px[0][0], px[0][1]);
+  for (var i = 1; i < px.length; i++) ctx.lineTo(px[i][0], px[i][1]);
+  ctx.closePath();
+}
+function resetSym() {
+  symI = 0; symDone = false; symBusy = false; symDown = false;
+  document.getElementById('smRew').classList.remove('show');
+  document.getElementById('smSkip').style.display = 'none';
+  document.getElementById('smBody').style.display = 'flex';
+  symStage();
+  say('sm_intro', function () { if (curScreen === 'scr-sym' && symI === 0) say('sm_1'); });
+}
+function symStage() {
+  var sh = SYM_SHAPES[symI];
+  symDone = false; symBusy = false; symDown = false; symReady = false; symStrokes = [];
+  document.getElementById('smN').textContent = symI + 1;
+  document.getElementById('smFb').innerHTML = '&nbsp;';
+  document.getElementById('smLead').innerHTML = 'Обведи пунктир: ' + pw(sh.name);
+  var cv = document.getElementById('symCv'), W = cv.width;
+  var px = symPx(symPoly(sh), W);
+  symTargets = [];
+  for (var i = 0; i < px.length; i++) {
+    var a = px[i], b = px[(i + 1) % px.length];
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var len = Math.sqrt(dx * dx + dy * dy);
+    var steps = Math.max(1, Math.round(len / (W * 0.035)));
+    for (var s = 0; s < steps; s++) {
+      var x = a[0] + dx * s / steps, y = a[1] + dy * s / steps;
+      if (x > W / 2 + W * 0.025) symTargets.push([x, y]);
+    }
+  }
+  symCovered = symTargets.map(function () { return false; });
+  symRedraw();
+  if (symI > 0) say(SM_SAY[symI]);
+  clearTimeout(symTimer);
+  symTimer = setTimeout(function () { document.getElementById('smSkip').style.display = 'inline-block'; }, 30000);
+}
+function symRedraw() {
+  var cv = document.getElementById('symCv'), ctx = cv.getContext('2d'), W = cv.width;
+  ctx.clearRect(0, 0, W, W);
+  ctx.save();
+  ctx.strokeStyle = '#C8E6C9'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
+  ctx.beginPath(); ctx.moveTo(W / 2, W * 0.03); ctx.lineTo(W / 2, W * 0.97); ctx.stroke();
+  ctx.restore();
+  var sh = SYM_SHAPES[symI], px = symPx(symPoly(sh), W);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W / 2, W); ctx.clip();
+  ctx.beginPath(); symPath(ctx, px);
+  ctx.fillStyle = sh.color; ctx.globalAlpha = .82; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.lineWidth = 4; ctx.strokeStyle = sh.stroke; ctx.stroke();
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath(); ctx.rect(W / 2, 0, W / 2, W); ctx.clip();
+  ctx.beginPath(); symPath(ctx, px);
+  ctx.setLineDash([11, 10]); ctx.lineWidth = 4; ctx.strokeStyle = sh.stroke; ctx.stroke();
+  ctx.restore();
+  if (symDone) {
+    ctx.beginPath(); symPath(ctx, px);
+    ctx.fillStyle = sh.color; ctx.globalAlpha = .9; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.lineWidth = 4; ctx.setLineDash([]); ctx.strokeStyle = sh.stroke; ctx.stroke();
+  } else if (symStrokes.length) {
+    ctx.strokeStyle = '#FBC02D'; ctx.lineWidth = 8; ctx.globalAlpha = .85; ctx.setLineDash([]);
+    symStrokes.forEach(function (st) {
+      if (!st.length) return;
+      ctx.beginPath(); ctx.moveTo(st[0][0], st[0][1]);
+      for (var i = 1; i < st.length; i++) ctx.lineTo(st[i][0], st[i][1]);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+  }
+}
+function symCheck(last) {
+  if (symDone || symBusy) return;
+  var W = document.getElementById('symCv').width, R = W * 0.03;
+  for (var i = 0; i < symTargets.length; i++) {
+    if (symCovered[i]) continue;
+    var t = symTargets[i];
+    if (Math.abs(last[0] - t[0]) < R && Math.abs(last[1] - t[1]) < R) symCovered[i] = true;
+  }
+  var c = 0;
+  for (var k = 0; k < symCovered.length; k++) if (symCovered[k]) c++;
+  if (c >= symCovered.length * 0.86) symReady = true;
+}
+function symWin() {
+  symDone = true; symDown = false; symBusy = true;
+  clearTimeout(symTimer);
+  symRedraw(); ding();
+  document.getElementById('smFb').innerHTML = '<span class="green">Молодец!</span>';
+  symI++;
+  setTimeout(function () {
+    if (symI >= SYM_SHAPES.length) symFinish(); else symStage();
+  }, 1700);
+}
+function symFinish() {
+  clearTimeout(symTimer);
+  document.getElementById('smBody').style.display = 'none';
+  document.getElementById('smSkip').style.display = 'none';
+  document.getElementById('smRew').classList.add('show');
+  jingle(); confetti();
+  praise();
+}
+(function () {
+  var cv = document.getElementById('symCv');
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    var k = cv.width / r.width;
+    return [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (symDone || symBusy) return;
+    e.preventDefault();
+    symDown = true;
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = pos(e);
+    symStrokes.push([p]);
+    symCheck(p);
+    symRedraw();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!symDown || symDone || symBusy) return;
+    var p = pos(e);
+    var st = symStrokes[symStrokes.length - 1];
+    if (!st) return;
+    var l = st[st.length - 1];
+    if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 4) return;
+    st.push(p);
+    symCheck(p);
+    symRedraw();
+  });
+  function up() { symDown = false; if (symReady && !symDone && !symBusy) symWin(); }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+})();
+
+/* ===== ФИНАЛ: ЗВЁЗДОЧКА + МАМЕ ===== */
+var momShown = false;
+function showMom() {
+  if (momShown) return;
+  momShown = true;
+  document.getElementById('momBox').style.display = 'block';
+  document.getElementById('againBtn').style.display = 'inline-block';
+}
+function playZvez() {
+  var v = document.getElementById('vZvez');
+  try { v.muted = false; v.play().catch(function () { v.muted = true; try { v.play().catch(function () {}); } catch (e) {} }); } catch (e) {}
+  setTimeout(function () { if (curScreen === 'scr-zvezda') showMom(); }, 16000);
+}
+document.getElementById('vZvez').addEventListener('ended', showMom);
+['vNach', 'vSkor', 'vItog'].forEach(function (id) {
+  var v = document.getElementById(id);
+  if (v) v.addEventListener('ended', function () { try { v.currentTime = 0; } catch (e) {} });
+});
+
+/* кнопки */
+document.querySelectorAll('[data-click]').forEach(function (el) {
+  var code = el.getAttribute('data-click');
+  el.removeAttribute('onclick');
+  tap(el, new Function(code));
+});
+
+window.show = showScreen;
+
+/* логотип на титуле */
+var lv0 = document.getElementById('logoV');
+try { lv0.play().catch(function () {}); } catch (e) {}
+
+/* быстрый вход: index.html#ten, #tree, ... */
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  var map = { ten: 'scr-ten', tree: 'scr-tree', gifts: 'scr-gifts', more: 'scr-more', skor: 'scr-skor', zad: 'scr-zad', ritm: 'scr-ritm', sym: 'scr-sym', itog: 'scr-itog', zvezda: 'scr-zvezda', video: 'scr-video' };
+  if (h && map[h]) showScreen(map[h]);
+})();
+</script>
+</body>
+</html>
